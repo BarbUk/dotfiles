@@ -1,0 +1,40 @@
+#!/bin/bash
+#
+# Copyright (C) 2026 Julien Virey <julien.virey@gmail.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+#
+
+set -o errexit -o pipefail -o nounset
+
+history="$HOME/.trans_history"
+lang_pattern="^:[a-z]{2}"
+touch "$history"
+
+to_translate=$(tac "$history" | rofi -dmenu -p 'Translate')
+
+if [[ ! $to_translate == '#'* ]]; then
+  lang=
+  if [[ $to_translate =~ $lang_pattern ]]; then
+    lang="${to_translate%% *}"
+    to_translate="${to_translate#* }"
+  fi
+  result=$(trans -brief "$lang" "$to_translate" | awk '{$1=$1};1')
+  printf "#\t%-40s\t%s\n" "$to_translate" "$result" >>"$history"
+else
+  result="$(echo "$to_translate" | cut -f3)"
+fi
+
+echo "$result"
