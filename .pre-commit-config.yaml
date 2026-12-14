@@ -1,7 +1,4 @@
 ---
-default_install_hook_types:
-  - pre-commit
-
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
@@ -55,7 +52,7 @@ repos:
 
   # Spelling
   - repo: https://github.com/crate-ci/typos
-    rev: 7f9d0819ca1c008ade73f4b41fa9d258d48f605b  # frozen: v1.51.1
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba  # frozen: v1.53.0
     hooks:
       - id: typos
 
@@ -72,7 +69,7 @@ repos:
     hooks:
       - id: actionlint-system
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: c92afdf2c6ca336aaa8f39e2bd8d48f62dbd8e1f  # frozen: v1.31.1
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
       - id: zizmor
 
@@ -82,7 +79,7 @@ repos:
     hooks:
       - id: hadolint
   - repo: https://github.com/reteps/dockerfmt
-    rev: 5c9b576cff2b0f3c323785ed9aa86838d1ae2228  # frozen: v0.5.4
+    rev: b60349d5a7f50e3cae9df1419dacaca0263147f8  # frozen: v1.0.0
     hooks:
       - id: dockerfmt
         args:
@@ -96,7 +93,7 @@ repos:
       - id: detect-secrets
         args:
           - --exclude-files
-          - .pre-commit-config.yml
+          - .pre-commit-config.yaml
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
@@ -111,7 +108,7 @@ repos:
 
   # Markdown
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: b0cff962ee693b9e612c097d22e71e0cba127447  # frozen: v0.3.2
+    rev: bbae6c7d03f733058116f922c835a7fd500ce30a  # frozen: v0.3.10
     hooks:
       - id: rumdl-fmt
         args:
