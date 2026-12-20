@@ -108,7 +108,7 @@ repos:
 
   # Markdown
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: bbae6c7d03f733058116f922c835a7fd500ce30a  # frozen: v0.3.10
+    rev: 0bed07a4161aeba394138efd3aa7ff0eb1e21e99  # frozen: v0.4.1
     hooks:
       - id: rumdl-fmt
         args:
