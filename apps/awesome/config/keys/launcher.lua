@@ -8,6 +8,7 @@ local secrets = require("config.secrets")
 local state = require("config.state")
 local noti = require("config.notifications")
 local helpers = require("config.helpers")
+local assignments = require("config.tags.assignments")
 
 local keys = gears.table.join(
    -- Copy primary to clipboard (terminals to gtk)
@@ -146,8 +147,8 @@ local keys = gears.table.join(
       )
    end, { description = "launch pro calendar", group = "launcher" }),
    awful.key({ modkey }, "u", function()
-      helpers.spawn_and_move("slack", "Slack", 1)
-      helpers.spawn_and_move("thunderbird", "org.mozilla.Thunderbird", 2)
+      helpers.spawn_and_move("slack", "Slack", assignments.tags["Slack"])
+      helpers.spawn_and_move("thunderbird", "org.mozilla.Thunderbird", assignments.tags["org.mozilla.Thunderbird"])
       helpers.spawn_and_move(
          apps.default.browser
             .. " --profile-directory='"
@@ -157,16 +158,19 @@ local keys = gears.table.join(
             .. " "
             .. secrets.urls.pro.ticket,
          "Google-chrome",
-         3
+         assignments.tags["Google-chrome"]
       )
       helpers.spawn_and_move(
          apps.default.browser .. " --profile-directory='" .. secrets.profile.pro .. "' --app=https://calendar.zoho.com",
          "calendar.zoho.com",
-         2
+         assignments.tags["calendar.zoho.com"]
       )
-      helpers.spawn_and_move("subl", "Subl", 4)
+      helpers.spawn_and_move("subl", "Subl", assignments.tags["Subl"])
       awful.spawn("dmenu_nmcli_vpn " .. secrets.profile.pro:lower())
    end, { description = "launch work apps on their tag", group = "launcher" }),
+   awful.key({ modkey, "Shift" }, "u", function()
+      assignments.reorganize()
+   end, { description = "reorganize clients on assigned tags", group = "tag" }),
    awful.key({ modkey }, "r", function()
       awful.screen.focused().mypromptbox:run()
    end, { description = "run prompt", group = "launcher" })
