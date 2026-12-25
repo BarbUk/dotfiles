@@ -8,6 +8,7 @@ if [ ! -f "$ssh_agent_file" ]; then
   keychain add \
     --systemd \
     --eval \
+    --shell bash \
     --quiet \
     --dir="$XDG_RUNTIME_DIR" \
     --absolute \
