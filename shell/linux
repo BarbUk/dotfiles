@@ -132,12 +132,19 @@ clean_precommit() {
   fi
 }
 
+clean_uv() {
+  if command -v uv >/dev/null 2>&1; then
+    uv cache prune
+  fi
+}
+
 clean_local_packages() {
   clean_go
   clean_cargo
   clean_npm
   clean_nuget
   clean_precommit
+  clean_uv
 }
 
 pbcopy() {
